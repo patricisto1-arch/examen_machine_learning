@@ -2,13 +2,13 @@
 
 Application web qui segmente **quatre jeux de données** avec deux méthodes de clustering, **KMeans** et **CAH** (classification ascendante hiérarchique), puis permet de **prédire la classe d'une nouvelle observation**.
 
-> **Démo en ligne** : *(à compléter avec l'adresse `.streamlit.app` de l'application)*
+> **Démo en ligne** : https://examenmachinelearning-patrice-dione.streamlit.app/
 
 ## Jeux de données
 
 | Jeu de données | Source | Observations | Variables utilisées |
 |---|---|---|---|
-| Customer Segmentation (clients télécom) | *(à compléter : source du jeu de données du TP)* | 3150 | 12 |
+| Customer Segmentation (clients télécom) | jeu de données du TP (source connu du prof) | 3150 | 12 |
 | Wheat Seeds (graines de blé) | UCI, jeu de données *Seeds* (version de 199 lignes utilisée en cours) | 199 | 7 mesures géométriques |
 | Zoo (animaux) | [UCI Zoo](https://archive.ics.uci.edu/dataset/111/zoo) | 101 | 15 booléennes + nombre de pattes |
 | Forest Fires (feux de forêt) | [UCI Forest Fires](https://archive.ics.uci.edu/dataset/162/forest+fires) | 513 (après nettoyage) | 9 (indices météo, météo, surface brûlée) |
