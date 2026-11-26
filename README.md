@@ -78,7 +78,7 @@ Quatre cartes en haut de page rappellent le nombre d'observations, les deux silh
 ├── wheat_seeds_dataset.csv
 ├── zoo.data
 ├── forestfires.csv
-├── images/                     # (optionnel) fond_customer / fond_wheat / fond_zoo / fond_forest en .jpg ou .png
+├── images/                     # fond d'écran de chaque jeu de donnée 
 └── notebooks/                  # notebooks d'analyse (KMeans et CAH pour chaque jeu de données)
 ```
 
@@ -103,4 +103,4 @@ Python, pandas, NumPy, scikit-learn (KMeans, AgglomerativeClustering, PCA, silho
 
 ## Auteur
 
-*(à compléter : nom, formation, date de rendu)*
+*Patrice DIONE - Licence 3 Big Data - DIT*
