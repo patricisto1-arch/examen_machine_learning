@@ -4,6 +4,7 @@ Lancer avec :  streamlit run app.py
 Les fichiers de donnees doivent etre dans le meme dossier que app.py.
 """
 import base64
+import io
 from pathlib import Path
 from urllib.parse import quote
 
@@ -215,32 +216,41 @@ def fond_motif(emojis):
     return "url(\"data:image/svg+xml," + quote(svg) + "\")"
 
 
+@st.cache_data(show_spinner=False)
 def fond_personnalise(nom):
-    """Si images/fond_<nom>.jpg (ou png) existe, il remplace le motif d'emojis."""
-    for ext, mime in (("jpg", "jpeg"), ("jpeg", "jpeg"), ("png", "png")):
+    """Si images/fond_<nom>.jpg (ou png) existe, il remplace le motif d'emojis.
+    L'image est reduite (1600 px max) et convertie en JPEG pour rester legere."""
+    from PIL import Image
+    for ext in ("jpg", "jpeg", "png"):
         chemin = BASE / "images" / f"fond_{nom}.{ext}"
         if chemin.exists():
-            octets = base64.b64encode(chemin.read_bytes()).decode()
-            return f"url(data:image/{mime};base64,{octets})"
+            image = Image.open(chemin).convert("RGB")
+            image.thumbnail((1600, 1600))
+            tampon = io.BytesIO()
+            image.save(tampon, format="JPEG", quality=80)
+            octets = base64.b64encode(tampon.getvalue()).decode()
+            return f"url(data:image/jpeg;base64,{octets})"
     return None
 
 
 def appliquer_theme(t):
     photo = fond_personnalise(t["fond"])
     if photo:
-        fond = (f"background-image: linear-gradient(rgba(255,255,255,0.35), rgba(255,255,255,0.35)), {photo};"
-                "background-size: cover; background-attachment: fixed;")
+        fond = (f"background-image: {photo};"
+                "background-size: cover; background-position: center; background-attachment: fixed;")
+        panneau = "background: rgba(255,255,255,0.78); backdrop-filter: blur(6px);"
     else:
         d = t["degrade"]
         fond = (f"background-image: {fond_motif(t['motif'])}, "
                 f"linear-gradient(135deg, {d[0]} 0%, {d[1]} 55%, {d[2]} 100%);"
                 "background-attachment: fixed;")
+        panneau = "background: rgba(255,255,255,0.84);"
     st.markdown(f"""
     <style>
     .stApp {{ {fond} color-scheme: light; }}
     [data-testid="stHeader"] {{ background: transparent; }}
     .block-container, [data-testid="stMainBlockContainer"] {{
-        background: rgba(255,255,255,0.84); border-radius: 20px; color: #1f2933;
+        {panneau} border-radius: 20px; color: #1f2933;
         padding: 2rem 2.5rem 3rem 2.5rem; margin-top: 1rem;
         box-shadow: 0 6px 24px rgba(0,0,0,0.12);
     }}
